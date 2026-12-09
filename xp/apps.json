@@ -1,0 +1,16 @@
+{
+  "_about": "Settings for this copy. Edit and restart the app; no rebuild needed. Every key is optional. user: the name on the Start menu (your Windows name when empty). claudePath: the full path of claude.exe when it is not found by itself. permissionMode: how a run decides what it may do without asking: auto, acceptEdits, manual, plan or dontAsk. mcpServers: none (a run has Claude Code's built-in tools and nothing else) or claude-code (whatever MCP servers Claude Code is set up with on this PC). disallowedTools: built-in tools switched off for every run, such as [\"WebFetch\", \"WebSearch\"]. models: your own list, for a sign-in that names models differently, such as [{ \"model\": \"opus\", \"label\": \"Opus\", \"tier\": \"frontier\" }] (tier: fast, balanced or frontier). projectRoots: folders that hold your projects, watched by Task Manager; %DESKTOP%, %DOCUMENTS% and %HOME% stand for your own folders. apps: the programs on the desktop and Start menu.",
+  "user": "",
+  "claudePath": "",
+  "permissionMode": "auto",
+  "mcpServers": "none",
+  "disallowedTools": [],
+  "projectRoots": ["%DESKTOP%", "%HOME%\\source\\repos"],
+  "apps": [
+    { "id": "task", "title": "New Task", "kind": "builtin", "component": "task", "icon": "run", "desktop": true, "pinned": true, "size": [960, 690], "about": "Tasks on Claude Code" },
+    { "id": "sessions", "title": "Sessions", "kind": "builtin", "component": "sessions", "icon": "chat", "desktop": true, "pinned": true, "size": [1080, 700], "about": "Your Claude Code sessions" },
+    { "id": "taskmgr", "title": "Task Manager", "kind": "builtin", "component": "taskmgr", "icon": "taskmgr", "desktop": true, "pinned": true, "size": [800, 620] },
+    { "id": "models", "title": "Models", "kind": "builtin", "component": "models", "icon": "control", "desktop": true, "size": [640, 420] },
+    { "id": "clippy", "title": "Clippy", "kind": "builtin", "component": "clippy", "icon": "help", "desktop": true, "pinned": true }
+  ]
+}

@@ -1,0 +1,285 @@
+/* Clippy's window: see-through and click-through everywhere except him, his balloon and the bar under him. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font: 11px/1.35 Tahoma, 'Segoe UI', sans-serif;
+  color: #000;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Clippy (clippyjs draws the sprite as a background): kept crisp when Windows scales the screen. */
+.agent {
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* ------------------------------------------------------------------ the XP balloon */
+
+.balloon {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10002;
+  box-sizing: border-box;
+  min-width: 64px;
+  max-width: 260px;
+  width: max-content;
+  padding: 8px 10px;
+  background: #ffffe1;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 7px;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.35);
+  font: 11px/1.35 Tahoma, 'Segoe UI', sans-serif;
+  text-align: left;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.balloon[hidden] {
+  display: none;
+}
+
+.balloon.fading {
+  opacity: 0;
+}
+
+.b-inner {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The tail down to Clippy's head: a black wedge with a #FFFFE1 wedge inside it that covers the balloon's edge
+   where they meet. */
+.balloon::before,
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 40px);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.balloon::before {
+  top: 100%;
+  border-width: 14px 13px 0 0;
+  border-color: #000 transparent transparent transparent;
+}
+
+.balloon::after {
+  top: calc(100% - 1px);
+  margin-left: 1px;
+  border-width: 12px 11px 0 0;
+  border-color: #ffffe1 transparent transparent transparent;
+}
+
+/* Under him (he stands near the top of the screen): the same tail, pointing up from the balloon's top edge. */
+.balloon.below::before {
+  top: auto;
+  bottom: 100%;
+  border-width: 0 13px 14px 0;
+  border-color: transparent transparent #000 transparent;
+}
+
+.balloon.below::after {
+  top: auto;
+  bottom: calc(100% - 1px);
+  border-width: 0 11px 12px 0;
+  border-color: transparent transparent #ffffe1 transparent;
+}
+
+.b-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* What a tool is doing, under his words; and, under a long reply, where the rest of it is. */
+.b-tool,
+.b-more {
+  margin-top: 3px;
+  color: #6d6d6d;
+  font-size: 10px;
+  white-space: pre-line;
+}
+
+.b-text:empty,
+.b-tool:empty,
+.b-more:empty,
+.b-ask:empty {
+  display: none;
+}
+
+/* A click on his words opens the chat. */
+.balloon.link {
+  cursor: pointer;
+}
+
+.b-text:not(:empty) + .b-tool:not(:empty) {
+  margin-top: 4px;
+}
+
+/* Thinking dots. */
+.dots i {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  animation: clippy-dot 1.2s infinite both;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes clippy-dot {
+  0%,
+  20% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* A question, the way the Office assistant asked: the question in bold, the details, then the choices. */
+.b-ask .q {
+  font-weight: bold;
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+}
+
+.b-ask .lines {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 0 6px;
+}
+
+.b-ask .line {
+  margin: 0 0 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.b-ask .k {
+  color: #444;
+}
+
+.b-ask .choices {
+  display: flex;
+  flex-direction: column;
+}
+
+.b-ask .choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+}
+
+.b-ask .choice::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0, #a9d4ff 22%, #2b6fe0 62%, #0a3d9e 100%);
+  box-shadow: 0 0 0 0.5px #0a3d9e;
+}
+
+.b-ask .choice:hover .label {
+  text-decoration: underline;
+}
+
+.b-ask .choice:focus {
+  outline: none;
+}
+
+.b-ask.sent .choice {
+  cursor: default;
+  color: #808080;
+}
+
+.b-ask.sent .choice:hover .label {
+  text-decoration: none;
+}
+
+.b-ask .more {
+  margin-top: 4px;
+  color: #6d6d6d;
+  font-size: 10px;
+}
+
+/* ------------------------------------------------------------------ the bar under him (shown on hover) */
+
+.bar {
+  position: fixed;
+  z-index: 10003;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s linear 0.15s;
+}
+
+.bar.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s, visibility 0s;
+}
+
+.bar button {
+  box-sizing: border-box;
+  min-width: 48px;
+  height: 21px;
+  padding: 0 8px;
+  font: 11px Tahoma, 'Segoe UI', sans-serif;
+  color: #000;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff 0%, #ecebe6 86%, #d6d0c5 100%);
+  box-shadow: none;
+  cursor: default;
+  outline: none;
+}
+
+.bar button:hover {
+  box-shadow: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+}
+
+.bar button:active,
+.bar button.on {
+  background: linear-gradient(180deg, #cdcac3 0%, #e3e3db 8%, #e5e5de 94%, #f2f2f1 100%);
+}
+
+/* Stop is there only while he is working. */
+.bar button[hidden] {
+  display: none;
+}

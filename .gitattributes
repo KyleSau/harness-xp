@@ -1,0 +1,7 @@
+# Text files are checked out with LF on every PC, whatever git's own line-ending setting is there.
+* text=auto eol=lf
+# Windows command files need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary

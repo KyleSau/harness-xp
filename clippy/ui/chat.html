@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clippy</title>
+<link rel="stylesheet" href="xp.css">
+<link rel="stylesheet" href="icon.css">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<div class="xp-window">
+  <div class="title-bar">
+    <div class="title-bar-icon"></div>
+    <div class="title-bar-text">Clippy</div>
+    <div class="title-bar-controls">
+      <button type="button" class="tb-min" id="min" aria-label="Minimize" title="Minimize"></button>
+      <button type="button" class="tb-close" id="close" aria-label="Close" title="Close"></button>
+    </div>
+  </div>
+
+  <div class="window-body chat">
+    <div class="toolbar">
+      <div class="row">
+        <label for="model">Model:</label>
+        <select id="model" title="Which Claude model answers"></select>
+        <span class="pair"><label for="effort">Effort:</label><select id="effort" title="How hard Claude thinks"></select></span>
+      </div>
+      <div class="row">
+        <span class="folder" id="folder"></span>
+        <span class="spacer"></span>
+        <button type="button" id="newchat" title="Forget this conversation and start a new one">New Chat</button>
+        <button type="button" id="settings">Settings</button>
+      </div>
+    </div>
+
+    <div class="log" id="log" tabindex="0" aria-live="polite" aria-label="Conversation"></div>
+
+    <div class="compose">
+      <textarea id="input" rows="3" placeholder="Type to Clippy. Enter sends, Shift+Enter starts a new line." aria-label="Message to Clippy"></textarea>
+      <div class="compose-buttons">
+        <button type="button" id="send">Send</button>
+        <button type="button" id="stop" title="Stop what Clippy is doing">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-field grow" id="st-state">Ready</div>
+    <div class="status-field" id="st-model"></div>
+  </div>
+</div>
+<script src="chat.js"></script>
+</body>
+</html>

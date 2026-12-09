@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Clippy</title>
+    <link rel="stylesheet" href="overlay.css" />
+    <script type="module" src="overlay.js"></script>
+  </head>
+  <body>
+    <!-- Clippy himself is added by clippyjs (overlay.js). -->
+    <div id="balloon" class="balloon" role="status" aria-live="polite" hidden>
+      <div id="b-inner" class="b-inner">
+        <div id="b-text" class="b-text"></div>
+        <div id="b-tool" class="b-tool"></div>
+        <div id="b-more" class="b-more"></div>
+        <div id="b-ask" class="b-ask"></div>
+      </div>
+    </div>
+    <div id="bar" class="bar">
+      <button type="button" id="chat" title="Open the chat">Chat</button>
+      <button type="button" id="stop" title="Stop what Clippy is doing" hidden>Stop</button>
+    </div>
+  </body>
+</html>

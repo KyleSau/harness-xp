@@ -1,0 +1,12 @@
+{
+  "name": "clippy-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clippy on the Windows desktop: an always-on-top helper with an XP chat window that does its work through Claude Code.",
+  "main": "main.js",
+  "scripts": {
+    "setup": "node tools/setup.js",
+    "start": "..\\xp\\node_modules\\electron\\dist\\electron.exe .",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

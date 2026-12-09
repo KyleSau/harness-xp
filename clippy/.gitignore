@@ -1,0 +1,11 @@
+# Installed packages, and what a run writes (settings, the log, the work folder; data-test is the tests' copy).
+node_modules/
+data/
+data-test/
+
+# What tools/setup.js puts on this PC: the clippyjs package and the icons made from its sprite sheet.
+# The artwork is Microsoft's and is never committed.
+ui/vendor/
+assets/clippy*.png
+assets/clippy.ico
+assets/title-16.txt

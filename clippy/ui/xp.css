@@ -1,0 +1,564 @@
+/* The Windows XP (Luna, blue) look shared by Clippy's chat window and settings dialog: Tahoma 11px on the #ECE9D8
+   face, the blue title bar drawn here (the windows are frameless; Windows 11 rounds their corners), XP buttons with
+   the orange hover glow, fields, check boxes, radio buttons, group boxes, tabs, list boxes, scroll bars and the
+   status bar. The XP look is Microsoft's design. The small Clippy in the title bars is not in this file: main serves
+   it as icon.css (--clippy-icon), from the icon tools/setup.js builds on this PC. */
+
+:root {
+  --face: #ece9d8;
+  --field-border: #7f9db9;
+  --select-blue: #316ac5;
+  --title-active: linear-gradient(180deg, #0058ee 0%, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%, #0262ee 14%,
+    #0057e5 20%, #0054e3 24%, #0055eb 56%, #005bf5 66%, #026afe 76%, #0062ef 86%, #0052d6 92%, #0040ab 94%, #003092 100%);
+  --title-inactive: linear-gradient(180deg, #7a96df 0%, #a6bdee 4%, #9db6ec 8%, #93aeea 14%, #8fabe8 24%, #8ca9e8 56%,
+    #93aeea 76%, #8ea9e5 88%, #7f9cdf 94%, #7591d6 100%);
+  --clippy-icon: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font: 11px/1.35 Tahoma, 'Segoe UI', sans-serif;
+  color: #000;
+  background: var(--face);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+::selection {
+  background: var(--select-blue);
+  color: #fff;
+}
+
+/* ---- the window: a blue Luna frame around the face ---- */
+
+.xp-window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 3px 3px;
+  background: var(--face);
+  box-shadow: inset -1px -1px #00138c, inset 1px 1px #0831d9, inset -2px -2px #001ea0, inset 2px 2px #166aee,
+    inset -3px -3px #003bda, inset 3px 3px #0855dd;
+}
+
+body.inactive .xp-window {
+  box-shadow: inset -1px -1px #6c82c6, inset 1px 1px #7a96df, inset -2px -2px #7088cf, inset 2px 2px #a6bdee,
+    inset -3px -3px #8aa3e3, inset 3px 3px #93aeea;
+}
+
+.title-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  margin: 0 -3px;
+  padding: 0 5px 1px 7px;
+  background: var(--title-active);
+  border-top: 1px solid #0831d9;
+  border-left: 1px solid #0831d9;
+  border-right: 1px solid #001ea0;
+  -webkit-app-region: drag;
+}
+
+body.inactive .title-bar {
+  background: var(--title-inactive);
+  border-color: #7a96df;
+}
+
+.title-bar-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--clippy-icon) center / 16px 16px no-repeat;
+}
+
+.title-bar-text {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  font: bold 13px/1 Tahoma, 'Segoe UI', sans-serif;
+  letter-spacing: 0.2px;
+  text-shadow: 1px 1px #0f1089;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.inactive .title-bar-text {
+  color: #d8e4f8;
+  text-shadow: none;
+}
+
+.title-bar-controls {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar-controls button {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: radial-gradient(circle at 90% 90%, #0054e9 0%, #2263d5 55%, #4479e4 70%, #a3bbec 90%, #fff 100%);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.title-bar-controls button.tb-close {
+  background: radial-gradient(circle at 90% 90%, #cc4600 0%, #dc6527 55%, #cd7546 70%, #ffccb2 90%, #fff 100%);
+}
+
+.title-bar-controls button:hover {
+  filter: brightness(1.15);
+  box-shadow: none;
+}
+
+.title-bar-controls button:active {
+  filter: brightness(0.85);
+  background-color: transparent;
+}
+
+.title-bar-controls button:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+body.inactive .title-bar-controls button {
+  opacity: 0.65;
+}
+
+.tb-min::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 3px;
+  background: #fff;
+}
+
+.tb-close::before,
+.tb-close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tb-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.window-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- buttons ---- */
+
+button {
+  min-width: 75px;
+  min-height: 23px;
+  padding: 0 12px;
+  font: 11px Tahoma, 'Segoe UI', sans-serif;
+  color: #000;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff, #ecebe6 86%, #d6d0c5);
+  outline: none;
+}
+
+button:not(:disabled):hover {
+  box-shadow: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+}
+
+button:not(:disabled):active {
+  background: linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+  box-shadow: none;
+}
+
+button:focus-visible {
+  box-shadow: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4,
+    inset 2px -2px #89ade4;
+}
+
+button:disabled {
+  color: #aca899;
+  border-color: #c9c7ba;
+  background: #f5f4ea;
+}
+
+/* A pressed toggle (Talk while listening). */
+button[aria-pressed='true'] {
+  background: linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+  box-shadow: inset 1px 1px #9c9a90;
+  font-weight: bold;
+}
+
+/* ---- fields ---- */
+
+input[type='text'],
+input:not([type]),
+textarea,
+select {
+  font: 11px Tahoma, 'Segoe UI', sans-serif;
+  color: #000;
+  background-color: #fff;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  outline: none;
+}
+
+input[type='text'],
+input:not([type]),
+textarea {
+  padding: 2px 3px;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+textarea {
+  resize: none;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: #aca899;
+  background-color: #f5f4ea;
+  border-color: #c9c7ba;
+}
+
+/* A combo box: the blue XP drop-down button drawn on the right. */
+select:not([size]):not([multiple]) {
+  appearance: none;
+  height: 21px;
+  padding: 1px 21px 1px 3px;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e6eeff'/><stop offset='1' stop-color='%23b4c8f6'/></linearGradient></defs><rect x='.5' y='.5' width='16' height='16' rx='2' fill='url(%23g)' stroke='%23b5c9f6'/><path d='M5 7 8.5 10.5 12 7' fill='none' stroke='%234d6185' stroke-width='2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1px center;
+}
+
+select:not([size]):not([multiple]):hover:not(:disabled) {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fdffff'/><stop offset='1' stop-color='%23c7dbff'/></linearGradient></defs><rect x='.5' y='.5' width='16' height='16' rx='2' fill='url(%23g)' stroke='%23c7d9fc'/><path d='M5 7 8.5 10.5 12 7' fill='none' stroke='%234d6185' stroke-width='2'/></svg>");
+}
+
+/* A list box. */
+select[size] {
+  padding: 1px;
+  overflow-y: auto;
+}
+
+select[size] option {
+  padding: 2px 4px;
+}
+
+select[size] option:checked {
+  background: var(--select-blue) linear-gradient(0deg, var(--select-blue), var(--select-blue));
+  color: #fff;
+}
+
+/* ---- check boxes and radio buttons ---- */
+
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+  border: 1px solid #1c5180;
+  background: linear-gradient(135deg, #dcdcd7, #fff);
+  outline: none;
+}
+
+input[type='radio'] {
+  border-radius: 50%;
+}
+
+input[type='checkbox']:hover:not(:disabled),
+input[type='radio']:hover:not(:disabled) {
+  box-shadow: inset -2px -2px #f8b636, inset 2px 2px #fedf9c;
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 2px;
+}
+
+input[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path d='M1 4.5 3.5 7 8 1.5' fill='none' stroke='%2321a121' stroke-width='2'/></svg>"),
+    linear-gradient(135deg, #dcdcd7, #fff);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input[type='radio']:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a6eb97, #21a121 60%, #1a7a1a);
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  border-color: #cac8bb;
+  background: #fff;
+}
+
+label.check,
+label.radio {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* ---- the trackbar (a range input) ---- */
+
+input[type='range'] {
+  appearance: none;
+  width: 140px;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #fff;
+  border: 1px solid #9d9c99;
+  border-right-color: #fff;
+  border-bottom-color: #fff;
+  box-shadow: inset 1px 1px #aca899;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 21px;
+  margin-top: -9px;
+  border: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='21'><path d='M.5.5h10v14.8l-5 5-5-5z' fill='%23f7f7f4' stroke='%235e79a8'/><path d='M1.6 15.3 5.5 19.2 9.4 15.3' fill='none' stroke='%2321a121' stroke-width='1.6'/></svg>") center no-repeat;
+}
+
+input[type='range']:hover:not(:disabled)::-webkit-slider-thumb {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='21'><path d='M.5.5h10v14.8l-5 5-5-5z' fill='%23fffbf0' stroke='%235e79a8'/><path d='M1.6 15.3 5.5 19.2 9.4 15.3' fill='none' stroke='%23f8b636' stroke-width='1.6'/></svg>");
+}
+
+input[type='range']:disabled {
+  opacity: 0.5;
+}
+
+/* ---- group boxes ---- */
+
+fieldset {
+  margin: 0 0 8px;
+  padding: 6px 10px 8px;
+  border: 1px solid #d0d0bf;
+  border-radius: 4px;
+}
+
+legend {
+  padding: 0 3px;
+  color: #0046d5;
+}
+
+/* ---- tabs (a property sheet) ---- */
+
+.tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 3px;
+  margin-bottom: -1px;
+}
+
+.tabs button[role='tab'] {
+  min-width: 0;
+  min-height: 0;
+  height: 20px;
+  margin: 0 -1px 0 0;
+  padding: 0 10px;
+  border: 1px solid #919b9c;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #fff, #f3f3ef 60%, #e3e1d6);
+  box-shadow: none;
+}
+
+.tabs button[role='tab']:hover {
+  border-top: 2px solid #ffc73c;
+  box-shadow: none;
+}
+
+.tabs button[role='tab'][aria-selected='true'] {
+  position: relative;
+  z-index: 2;
+  height: 23px;
+  margin: 0 -1px 0 -2px;
+  padding: 0 12px;
+  background: #fcfcfe;
+  border-top: 3px solid #e68b2c;
+  box-shadow: inset 0 1px #ffc73c;
+}
+
+.tabs button[role='tab']:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.tab-panel {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 10px 4px;
+  border: 1px solid #919b9c;
+  background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+  box-shadow: 1px 1px #d0cebf;
+  overflow-y: auto;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* ---- status bar ---- */
+
+.status-bar {
+  flex: none;
+  display: flex;
+  gap: 0;
+  height: 22px;
+  margin: 0 -1px;
+  padding: 2px 2px 1px;
+  background: var(--face);
+  border-top: 1px solid #d5d2c2;
+  box-shadow: inset 0 1px #fff;
+}
+
+.status-field {
+  padding: 2px 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid #aca899;
+  box-shadow: 1px 0 #fff;
+}
+
+.status-field:last-child {
+  border-right: none;
+  box-shadow: none;
+}
+
+.status-field.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- scroll bars (Luna) ---- */
+
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f3ee;
+  box-shadow: inset 1px 0 #eeede5;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 1px solid #9eb2ec;
+  border-radius: 3px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 .5h7M0 2.5h7M0 4.5h7M0 6.5h7' stroke='%23eef4fe'/><path d='M1 1.5h7M1 3.5h7M1 5.5h7M1 7.5h7' stroke='%238cb0f8'/></svg>") center no-repeat,
+    linear-gradient(90deg, #dce6fe, #c6d6fc 45%, #b9cdfa);
+  box-shadow: inset 1px 1px #fff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #d5e2fe;
+}
+
+::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #9eb2ec;
+  border-radius: 3px;
+  background-color: #c9d8fc;
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: inset 1px 1px #fff;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='6'><path d='M1 5 4.5 1.5 8 5' fill='none' stroke='%234d6185' stroke-width='2'/></svg>"),
+    linear-gradient(90deg, #dce6fe, #c6d6fc 45%, #b9cdfa);
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='6'><path d='M1 1 4.5 4.5 8 1' fill='none' stroke='%234d6185' stroke-width='2'/></svg>"),
+    linear-gradient(90deg, #dce6fe, #c6d6fc 45%, #b9cdfa);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='9'><path d='M5 1 1.5 4.5 5 8' fill='none' stroke='%234d6185' stroke-width='2'/></svg>"),
+    linear-gradient(180deg, #dce6fe, #c6d6fc 45%, #b9cdfa);
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='9'><path d='M1 1 4.5 4.5 1 8' fill='none' stroke='%234d6185' stroke-width='2'/></svg>"),
+    linear-gradient(180deg, #dce6fe, #c6d6fc 45%, #b9cdfa);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--face);
+}
+
+/* ---- small things ---- */
+
+a {
+  color: #0046d5;
+}
+
+.note {
+  color: #5a5a5a;
+}
+
+[hidden] {
+  display: none !important;
+}

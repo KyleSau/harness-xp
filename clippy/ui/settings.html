@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clippy Settings</title>
+<link rel="stylesheet" href="xp.css">
+<link rel="stylesheet" href="icon.css">
+<style>
+  .dialog-body { padding: 8px 8px 0; }
+  .dialog-body fieldset:last-of-type { margin-bottom: 4px; }
+  .stack { display: flex; flex-direction: column; gap: 5px; }
+  .row { display: flex; align-items: center; gap: 6px; }
+  .grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 5px 8px; }
+  .grid select { width: 100%; }
+  #workFolder { width: 100%; box-sizing: border-box; }
+  .note { white-space: normal; }
+  .note.bad { color: #c00000; }
+  .hotkey { width: 150px; cursor: pointer; }
+  .hotkey.capturing { background: #fffbe6; }
+  .hotkey-cell { display: flex; align-items: center; gap: 6px; }
+  .dialog-buttons { flex: none; display: flex; justify-content: flex-end; gap: 6px; padding: 8px 2px 8px; }
+</style>
+</head>
+<body>
+<div class="xp-window">
+  <div class="title-bar">
+    <div class="title-bar-icon"></div>
+    <div class="title-bar-text">Clippy Settings</div>
+    <div class="title-bar-controls">
+      <button type="button" class="tb-close" id="close" aria-label="Close" title="Close"></button>
+    </div>
+  </div>
+
+  <div class="window-body dialog-body">
+    <fieldset class="stack">
+      <legend>Claude</legend>
+      <div class="grid">
+        <label for="claudeModel">Model:</label><select id="claudeModel"></select>
+        <label for="effort">Effort:</label><select id="effort"></select>
+      </div>
+      <div class="note">Clippy works through Claude Code, with the sign-in Claude Code has on this PC.</div>
+    </fieldset>
+
+    <fieldset class="stack">
+      <legend>Work folder</legend>
+      <input type="text" id="workFolder" readonly spellcheck="false" aria-label="The folder Clippy works in">
+      <div class="row">
+        <button type="button" id="browse">Browse...</button>
+        <button type="button" id="useDefault" title="Go back to Clippy's own folder">Use Default</button>
+        <span class="note bad" id="folderNote"></span>
+      </div>
+      <div class="note">Claude Code runs in this folder. Picking another one starts a new conversation there.</div>
+    </fieldset>
+
+    <fieldset class="stack">
+      <legend>General</legend>
+      <div class="grid">
+        <label for="hkChat">Open or close the chat:</label>
+        <div class="hotkey-cell"><input type="text" class="hotkey" id="hkChat" readonly spellcheck="false"><span class="note bad" id="hkChatNote"></span></div>
+      </div>
+      <div class="note">Click the box, then press the new keys. Esc keeps the old ones; Backspace turns the hotkey off.</div>
+      <label class="check"><input type="checkbox" id="startWithWindows">Start Clippy when Windows starts</label>
+    </fieldset>
+
+    <div class="dialog-buttons">
+      <button type="button" id="ok">OK</button>
+    </div>
+  </div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

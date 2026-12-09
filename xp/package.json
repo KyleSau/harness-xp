@@ -1,0 +1,19 @@
+{
+  "name": "harness-xp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent harness inside a Windows XP style desktop: plan-and-build tasks on Claude Code, your Claude Code sessions, a task manager, and what the machine is doing.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "setup": "node tools/setup.js",
+    "build:desktop": "node tools/setup.js --build",
+    "build:next": "node tools/setup.js --build --next",
+    "test": "node --test \"test/*.test.js\"",
+    "test:offline": "node tools/run-hidden.js test/offline.js",
+    "test:shots": "node tools/run-hidden.js test/shots.js"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}

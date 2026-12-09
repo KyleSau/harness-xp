@@ -1,0 +1,14 @@
+/* No web font is fetched: the desktop uses Tahoma, which Windows has. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+*,
+*:before,
+*:after,
+*:placeholder-shown {
+  font-family: inherit;
+}

@@ -1,0 +1,19 @@
+# Installed packages.
+node_modules/
+
+# The desktop page's source and its build. Setup fetches the source (ShizukuIchi/winXP, one fixed commit), lays
+# xp/desktop-overlay over it and builds it. The Windows XP pictures in it are Microsoft's and are never committed.
+xp/desktop/
+
+# What a run writes: task records, the XP desktop's files, the Recycle Bin, the folders you picked, screenshots.
+xp/data/
+xp/data-test/
+
+# Clippy's own list is in clippy/.gitignore (his data, and the artwork setup fetches).
+
+# Editor and system leftovers.
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
